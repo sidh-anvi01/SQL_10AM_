@@ -1,0 +1,34 @@
+payments :
+SELECT * FROM mydb.payments;
+select * from payments where payment_type ="credit_card";--
+
+
+select * from payments  where payment_type ="credit_card" and
+ payment_value <1000 and payment_installments =3;
+
+select * from payments where payment_value between 1000 and 2000;
+select * from payments where payment_installments between 1 and 2;
+
+
+
+customers :
+SELECT * FROM mydb.customers;
+select customer_id, customer_city from customers;
+
+
+select * from customers where customer_state ="MG" or customer_state ="SP";
+
+select * from customers where customer_state in ("MG","SP","PR");
+
+select * from customers where customer_city like "sa%";
+select * from customers where customer_city like "%ca%";
+
+
+select * from customers where customer_state not in ("SP","MG");
+
+
+select * from customers where not(customer_state="MG" or customer_state="SP");
+
+
+
+select * from customers where customer_city like "%o";
