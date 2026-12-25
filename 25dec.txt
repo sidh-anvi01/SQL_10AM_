@@ -1,0 +1,103 @@
+SELECT 
+    *
+FROM
+    mydb.products;
+
+
+
+-- select category from (
+-- SELECT 
+--    ( products.product_category) category, 
+--    sum( payments.payment_value) sales
+-- FROM
+--     products
+--         JOIN
+--     order_items ON products.product_id = order_items.product_id
+--         JOIN
+--     payments ON payments.order_id = order_items.order_id
+--     group by category order by sales  desc limit 1) as a;
+
+
+
+-- with a as 
+-- (
+--  SELECT 
+-- ( products.product_category) category, 
+-- sum( payments.payment_value) sales
+-- FROM
+-- products
+-- JOIN
+-- order_items ON products.product_id = order_items.product_id
+--          JOIN
+--    payments ON payments.order_id = order_items.order_id
+--      group by category order by sales  desc limit 1)
+
+
+-- select category from a;
+
+
+
+
+select (products.product_category) category,
+sum(payments.payment_value)sales 
+from products join order_items 
+on products.product_id =order_items.product_id
+join payments 
+on payments.order_id=order_items.order_id 
+group by category order by sales desc limit 5;
+
+
+
+select  category from 
+(select (products.product_category) category,
+sum(payments.payment_value)sales 
+from products join order_items 
+on products.product_id =order_items.product_id
+join payments 
+on payments.order_id=order_items.order_id 
+group by category order by sales desc limit 2) as al;
+
+
+
+with a as 
+(select (products.product_category) category,
+sum(payments.payment_value)sales 
+
+from products join order_items 
+on products.product_id =order_items.product_id
+join payments 
+on payments.order_id=order_items.order_id 
+group by category order by sales desc ) 
+select * from a ;
+
+
+
+
+
+
+
+order_items
+
+
+
+
+SELECT * FROM mydb.order_items;
+
+with a as 
+(select (products.product_category) category,
+sum(payments.payment_value)sales 
+
+from products join order_items 
+on products.product_id =order_items.product_id
+join payments 
+on payments.order_id=order_items.order_id 
+group by category order by sales ) 
+
+
+select case 
+when sales <=5000 then "low"
+when sales >=10000 then "high"
+else "medium"
+
+end as sales_type 
+from a
